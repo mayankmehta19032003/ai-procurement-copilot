@@ -1,17 +1,21 @@
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field
 
 
 class Vendor(BaseModel):
     vendor_name: str
-    quotation_amount: float | None = Field(default=None, ge=0)
-    warranty_months: int | None = None
-    requires_review: bool = False
 
-    @model_validator(mode="after")
-    def check_review_status(self):
-        self.requires_review = (
-            self.quotation_amount is None
-            or self.quotation_amount == 0
-        )
-        return self
+    # Product information
+    product_name: str | None = None
+
+    # Commercial information
+    quotation_amount: float | None = Field(default=None, ge=0)
+    warranty_months: int | None = Field(default=None, ge=0)
+    delivery_days: int | None = Field(default=None, ge=0)
+    payment_terms: str | None = None
+
+    # Technical information
+    technical_specifications: dict[str, str] = Field(default_factory=dict)
+
+    # Review flag
+    requires_review: bool = False
