@@ -1,0 +1,22 @@
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+
+# IDE
+.vscode/
+
+# Generated data
+data/uploads/
+data/processed/
+data/faiss_index/
