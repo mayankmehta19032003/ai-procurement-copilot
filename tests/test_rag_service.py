@@ -119,4 +119,3 @@ def test_answer_with_rag_rejects_invalid_top_k():
             store_directory="data/faiss_index",
             top_k=0
         )
-clear
