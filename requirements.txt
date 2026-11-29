@@ -7,3 +7,5 @@ pytest==9.2.0
 PyMuPDF
 sentence-transformers
 faiss-cpu==1.16.0
+google-genai
+python-dotenv
