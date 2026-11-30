@@ -3,9 +3,8 @@ from pydantic import BaseModel, Field
 
 
 class Vendor(BaseModel):
-    vendor_name: str
-
-    # Product information
+    # Basic vendor and product information
+    vendor_name: str | None = None
     product_name: str | None = None
 
     # Commercial information
