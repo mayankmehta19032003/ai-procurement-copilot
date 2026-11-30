@@ -1,9 +1,10 @@
+
 from pydantic import BaseModel, Field
 
 
 class ProcurementRequirement(BaseModel):
     # Basic product information
-    product_name: str
+    product_name: str | None = None
 
     # Technical requirements
     minimum_ram_gb: int | None = Field(default=None, ge=0)
