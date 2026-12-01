@@ -1,122 +1,448 @@
 # AI Procurement Decision Copilot — Project Status
 
-> This file is the current handoff note. Update it whenever a meaningful milestone is completed or a technical decision changes.
+> This file is the current project handoff document. Update it whenever a meaningful feature, milestone, or technical decision changes.
 
-## Current snapshot
+## 1. Project Overview
 
-**Project:** AI Procurement Decision Copilot  
-**Local project directory:** `C:\Users\Dell\OneDrive\Desktop\Project\ai-procurement-copilot`  
-**GitHub:** https://github.com/mayankmehta19032003/ai-procurement-copilot  
-**Current branch:** `main`  
-**Latest confirmed commit:** `4038ed2 chore: initialize project structure`  
-**Latest confirmed Git state:** clean working tree, branch tracking `origin/main` (as reported by user).
+**Project:** AI Procurement Decision Copilot
 
-## Completed
+**GitHub Repository:** https://github.com/mayankmehta19032003/ai-procurement-copilot
 
-- [x] Project directory created.
-- [x] Python virtual environment created as `venv` and activated.
-- [x] Python version observed: `3.13.18`.
-- [x] Initial directories created: `app/`, `data/`, `scripts/`, `tests/`.
-- [x] `.gitignore` created. It ignores the virtual environment, `.env`, Python cache, pytest cache, `.vscode`, and runtime data directories.
-- [x] `.env.example` created. It should contain placeholder values only, never real API keys.
-- [x] `requirements.txt` exists and was installed successfully with `pip install -r requirements.txt`.
-- [x] Initial packages confirmed installed: FastAPI, Uvicorn, Streamlit, Pydantic (plus their dependencies).
-- [x] Git initialized; branch renamed to `main`.
-- [x] Git local identity configured: `Mayank Mehta` and `mayankmehta880@gmail.com`. Brother's global Git configuration was left unchanged.
-- [x] GitHub remote configured as `origin`: `https://github.com/mayankmehta19032003/ai-procurement-copilot.git`.
-- [x] GitHub push protection detected a credential-like value in the first `.env.example` commit. The file was corrected to use a placeholder and the local first commit was amended.
-- [x] Initial commit successfully pushed to GitHub.
-- [x] Latest confirmed commit: `4038ed2 chore: initialize project structure`.
+**Local Project Directory:** `C:\Users\Dell\OneDrive\Desktop\Project\ai-procurement-copilot`
 
-## Current project files confirmed in the initial commit
+**Current Branch:** `feature/langgraph-orchestration`
+
+**Latest Confirmed Merged Commit on Main:** `cf9545f` — `Merge pull request #13 from mayankmehta19032003/feature/vendor-comparison`
+
+**Current Feature:** LangGraph orchestration
+
+**Feature Status:** Implementation and tests completed locally. Final Git review, commit, push, and pull request are pending.
+
+**Latest Full Test Result:** 120 passed.
+
+---
+
+## 2. Project Objective
+
+The AI Procurement Decision Copilot helps organizations evaluate vendor quotations against procurement requirements.
+
+The system processes procurement requirement documents and vendor quotation documents, extracts relevant information, compares vendors, identifies risks and missing evidence, and presents the results for human review.
+
+The objective is to make vendor evaluation more structured, consistent, explainable, and evidence-based.
+
+The system does not automatically approve vendors, place orders, or make final procurement decisions.
+
+---
+
+## 3. Technology Stack
+
+| Area | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | Streamlit (planned) |
+| LLM | Google Gemini |
+| LLM Integration | Google Gen AI SDK |
+| Orchestration | LangGraph |
+| Embeddings | Sentence Transformers |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | FAISS |
+| PDF Processing | PyMuPDF |
+| Data Validation | Pydantic |
+| Testing | Pytest |
+| Version Control | Git and GitHub |
+| Local Configuration | Python dotenv |
+
+### Important Technology Decisions
+
+- FAISS is used instead of ChromaDB.
+- Local JSON metadata and files are preferred for the initial version.
+- PostgreSQL is not required for the initial version.
+- No microservices, Kubernetes, or Docker are required for the initial version.
+- Python handles deterministic calculations and comparisons.
+- Gemini handles document extraction and language-based reasoning.
+- LangGraph handles analysis orchestration and human-review routing.
+
+---
+
+## 4. Completed Features
+
+### 4.1 Project Setup and Backend
+
+- [x] Python virtual environment configured.
+- [x] FastAPI backend initialized.
+- [x] GitHub repository configured.
+- [x] Basic backend health endpoint implemented.
+- [x] Environment configuration using `.env`.
+- [x] `.env.example` created.
+- [x] `.gitignore` configured.
+
+### 4.2 PDF Processing
+
+- [x] PDF text extraction using PyMuPDF.
+- [x] PDF file existence validation.
+- [x] Encrypted PDF handling.
+- [x] Page-wise text extraction.
+- [x] Empty pages handled.
+- [x] Page metadata preserved.
+- [x] Character-based text chunking.
+- [x] Configurable chunk size and overlap.
+
+**Current limitation:** Scanned or image-only PDFs are not supported because OCR has not been implemented.
+
+### 4.3 Embeddings and FAISS
+
+- [x] Local embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
+- [x] 384-dimensional embedding vectors.
+- [x] Float32 vector representation.
+- [x] Vector normalization.
+- [x] FAISS `IndexFlatIP` implementation.
+- [x] Cosine similarity-based retrieval.
+- [x] FAISS index save functionality.
+- [x] FAISS index load functionality.
+- [x] Chunk metadata stored separately in JSON.
+- [x] Similarity-based document retrieval.
+
+### 4.4 RAG Pipeline
+
+- [x] Document indexing pipeline.
+- [x] PDF extraction and chunking.
+- [x] Embedding generation.
+- [x] FAISS vector storage.
+- [x] Query embedding generation.
+- [x] Relevant document chunk retrieval.
+- [x] Gemini-powered answer generation.
+- [x] Evidence-grounded responses.
+- [x] Document question-answering pipeline.
+
+**Current limitation:** Retrieved source references identify retrieved pages, but they do not necessarily identify the exact supporting passages.
+
+### 4.5 Procurement Requirement Extraction
+
+- [x] Procurement requirement extraction from PDFs using Gemini.
+- [x] Structured extraction using Pydantic.
+- [x] Product name extraction.
+- [x] RAM requirement extraction.
+- [x] Storage requirement extraction.
+- [x] Processor requirement extraction.
+- [x] Maximum budget extraction.
+- [x] Warranty requirement extraction.
+- [x] Delivery requirement extraction.
+- [x] Additional requirement extraction.
+- [x] Missing field detection.
+- [x] Review flags for incomplete extraction.
+- [x] Requirement PDF processing pipeline.
+
+### 4.6 Vendor Information Extraction
+
+- [x] Vendor quotation extraction using Gemini.
+- [x] Dynamic vendor extraction.
+- [x] No fixed vendor count.
+- [x] Vendor name extraction.
+- [x] Product information extraction.
+- [x] Quotation amount extraction.
+- [x] Warranty extraction.
+- [x] Delivery time extraction.
+- [x] Payment terms extraction.
+- [x] Technical specifications extraction.
+- [x] Missing information detection.
+- [x] Review flags.
+- [x] Vendor PDF processing pipeline.
+
+### 4.7 Demo Documents
+
+- [x] Demo procurement requirement PDF created.
+- [x] Demo vendor quotation PDF created.
+- [x] Demo documents clearly labelled as mock data.
+
+The current demo contains four vendors:
+
+1. Alpha Technologies
+2. Beta Systems
+3. Gamma Computers
+4. Delta Technologies
+
+The demo requirements include RAM, storage, processor, budget, warranty, delivery, Wi-Fi, Windows, and manufacturer support.
+
+### 4.8 Vendor Comparison Engine
+
+- [x] Technical requirement comparison.
+- [x] Commercial requirement comparison.
+- [x] Product comparison.
+- [x] RAM comparison.
+- [x] Storage comparison.
+- [x] Processor comparison.
+- [x] Budget comparison.
+- [x] Warranty comparison.
+- [x] Delivery comparison.
+- [x] Wi-Fi comparison.
+- [x] Windows comparison.
+- [x] Manufacturer support comparison.
+- [x] Payment terms reported separately.
+- [x] Dynamic vendor count supported.
+
+**Comparison statuses:**
+
+- `Pass` — Available evidence satisfies the requirement.
+- `Fail` — Available evidence does not satisfy the requirement.
+- `Unknown` — Evidence is missing or insufficient to make a reliable decision.
+
+**Important rule:** Missing evidence must produce `Unknown`, not an automatic `Fail`.
+
+**Current limitations:**
+- Processor equivalence checks are conservative and are not a universal hardware benchmark.
+- AMD processor equivalence may return `Unknown`.
+- Manufacturer support information is not currently extracted from vendor quotations.
+
+---
+
+## 5. Current Feature: LangGraph Orchestration
+
+**Branch:** `feature/langgraph-orchestration`
+
+### 5.1 Graph State
+
+- [x] Procurement graph state defined.
+- [x] Requirement extraction results included.
+- [x] Vendor extraction results included.
+- [x] Vendor comparison results included.
+- [x] Analysis outputs included.
+- [x] Human-review state included.
+
+### 5.2 Parallel Analysis
+
+Three independent analysis branches have been implemented:
+
+**1. Compliance Analysis**
+- Evaluates technical requirements.
+- Reviews technical comparison criteria.
+- Produces Pass, Fail, or Unknown status.
+
+**2. Commercial Analysis**
+- Evaluates commercial criteria.
+- Includes quotation amounts and payment terms.
+- Produces Pass, Fail, or Unknown status.
+
+**3. Risk Analysis**
+- Identifies failed and unresolved criteria.
+- Includes overall vendor status.
+- Identifies vendors requiring human review.
+
+### 5.3 Orchestration
+
+- [x] LangGraph dependency added: `langgraph==1.2.24`.
+- [x] Parallel branch execution implemented.
+- [x] Fan-out implemented.
+- [x] Fan-in implemented.
+- [x] Analysis results combined.
+- [x] Vendor consistency validated across branches.
+- [x] Conditional routing implemented.
+- [x] Human-review routing implemented.
+- [x] Graph compilation with a checkpointer.
+
+### 5.4 Human-in-the-Loop Review
+
+- [x] Workflow pauses when human review is required.
+- [x] Review request includes relevant vendor information.
+- [x] Review decisions validated.
+- [x] Unsupported decisions rejected.
+- [x] Duplicate vendor decisions rejected.
+- [x] Missing vendor decisions rejected.
+- [x] Malformed review data rejected.
+- [x] Workflow can resume using the submitted review response.
+- [x] Review response stored in graph state.
+
+Supported review decisions:
+
+- `verified`
+- `not_verified`
+- `needs_more_information`
+
+**Important:** Human review currently records the submitted decisions. It does not automatically modify vendor comparison statuses or approve a vendor.
+
+### 5.5 Graph Runner
+
+- [x] Requirement PDF processing connected.
+- [x] Vendor PDF processing connected.
+- [x] Vendor comparison connected.
+- [x] LangGraph execution connected.
+- [x] Thread ID generation implemented.
+- [x] Graph result validation implemented.
+- [x] Review-required status returned.
+- [x] Review request returned when an interrupt occurs.
+
+### 5.6 Important Implementation Decisions
+
+- The three analysis branches currently use deterministic Python functions. They are not separate LLM agents.
+- Requirement extraction, vendor extraction, and vendor comparison happen before graph execution.
+- LangGraph orchestrates the three independent analysis branches and combines their results.
+- The graph uses an in-memory checkpointer.
+- In-memory checkpoints do not survive a Python process restart.
+- Human review is not equivalent to final procurement approval.
+
+---
+
+## 6. Current Git Status
+
+**Current branch:** `feature/langgraph-orchestration`
+
+**Latest confirmed merged main commit:** `cf9545f`
+
+**LangGraph feature:** Implemented and locally tested. Not yet committed or pushed.
+
+The intended feature changes include:
 
 ```text
-ai-procurement-copilot/
-├── app/
-│   └── backend/
-│       └── main.py
-├── .env.example
-├── .gitignore
-└── requirements.txt
+PROJECT_STATUS.md
+requirements.txt
+app/graph/__init__.py
+app/graph/nodes.py
+app/graph/review.py
+app/graph/runner.py
+app/graph/state.py
+app/graph/workflow.py
+tests/test_graph_nodes.py
+tests/test_graph_runner.py
+tests/test_review.py
+tests/test_workflow.py
 ```
 
-`app/backend/main.py` was an empty file at the time of the initial commit. No FastAPI endpoint has been implemented yet.
+The actual staged and unstaged Git state must be verified before committing.
 
-## Current phase
+---
 
-**Phase 1 — Project setup, final documentation and verification.**
+## 7. Testing Status
 
-The next development milestone is the smallest possible FastAPI application in `app/backend/main.py`, beginning with a `GET /` health/root endpoint. Do not implement uploads, analysis, RAG, agents, LangGraph, or frontend yet.
+**Latest full test result: 120 passed.**
 
-## Immediate next steps
+Tests cover:
 
-1. Add `PROJECT_GUIDE.md` and `PROJECT_STATUS.md` to the project root.
-2. Review and commit these project documentation files as a small documentation milestone.
-3. Verify the local environment and current Git state.
-4. Implement one minimal FastAPI `GET /` endpoint in `app/backend/main.py`.
-5. Run it with Uvicorn and test it using the browser/Swagger UI.
-6. Explain each concept and wait for the user's confirmation before moving to the next milestone.
+- PDF extraction.
+- Text chunking.
+- Embedding generation.
+- FAISS storage and retrieval.
+- RAG pipeline.
+- Requirement extraction.
+- Vendor extraction.
+- Procurement comparison.
+- LangGraph analysis nodes.
+- Parallel workflow execution.
+- Graph runner.
+- Human-review validation.
+- Workflow pause and resume.
 
-## Dependency notes
+The full test suite must be run again if additional code changes are made.
 
-The user installed `fastapi`, `uvicorn`, `streamlit`, and `pydantic` using `pip install fastapi uvicorn streamlit pydantic`, then ran `pip install -r requirements.txt`. The `pip list` output showed FastAPI `0.165.0`, Uvicorn `0.54.0`, Streamlit `1.67.0`, and Pydantic `2.14.4` at that time. `requirements.txt` was present and pinned dependencies. Do not assume these exact versions remain installed without checking.
+Command:
 
-Before adding a new dependency, explain why it is needed and verify compatibility with the current Python environment. Do not install the full future stack prematurely.
+```powershell
+python -m pytest -v
+```
 
-## Git workflow agreed with the user
+---
 
-The assistant should manage Git timing and provide exact commands only when needed. Do not ask the user to run `git add` / `git commit` after every tiny edit.
+## 8. Current Limitations
 
-Use this practical workflow:
-- Work on `main` while the project is tiny and the change is a small, low-risk setup/documentation step.
-- Create a feature branch when starting a substantial, independently testable feature (for example, PDF extraction or the RAG pipeline), not for every file or tiny edit.
-- Test the change before committing.
-- Commit at meaningful milestones: a working feature, a completed fix, or a coherent documentation/setup change.
-- Use concise conventional commit messages, e.g. `docs: add project guide and status`, `feat: add API health endpoint`, `test: add PDF extraction tests`, `fix: handle empty PDF pages`.
-- Push after a meaningful commit or when ending a work session.
-- Never force-push as a routine fix. If GitHub rejects a push, inspect the error first.
-- Never stage `.env`, `venv/`, runtime uploads, processed files, or secrets.
-- The assistant should explain what a Git command does when first introduced, but should not turn every coding step into repetitive Git instruction.
+1. OCR for scanned or image-only PDFs is not implemented.
+2. Processor equivalence logic is conservative.
+3. Manufacturer support evidence is not fully extracted.
+4. RAG references do not guarantee exact passage-level citations.
+5. FAISS and metadata use local storage.
+6. LangGraph checkpoints use in-memory storage.
+7. Human review does not yet modify vendor comparison statuses.
+8. Analysis branches are deterministic Python functions rather than separate LLM agents.
+9. Streamlit frontend is not yet implemented.
+10. PDF and JSON procurement report exports are not yet implemented.
 
-## Non-negotiable project requirements
+These limitations should be addressed as part of relevant future features rather than by adding unnecessary infrastructure now.
 
-- Dynamic vendor count; no hardcoded vendor count.
-- PyMuPDF for PDF extraction.
-- Chunking and embeddings.
-- FAISS vector search, with metadata mapping back to original chunks, vendor IDs, document IDs, and page numbers.
-- RAG grounded in retrieved evidence, using Gemini.
-- Three independent analysis tasks: compliance, risk, and commercial.
-- Numeric calculations in Python, not delegated to the LLM.
-- LangGraph orchestration with parallel execution (fan-out/fan-in) and conditional routing.
-- Vendor Knowledge Base with vendor/model/validity/applicability checks.
-- Human-in-the-loop verification and final decision.
-- Distinct `Pass`, `Fail`, and `Unknown` statuses.
-- FastAPI backend and Streamlit frontend.
-- PDF reports with ReportLab and JSON export.
-- Local storage and JSON metadata for version one.
-- No PostgreSQL, ChromaDB, microservices, Kubernetes, or Docker in the initial version.
+---
 
-## Teaching and collaboration contract
+## 9. Remaining Project Requirements
 
-The user wants to build the project together, step by step. The assistant must:
-- Teach a concept before using it.
-- Explain why each important file exists before creating it.
-- Explain important code and data flow.
-- Provide exact run commands and expected output.
-- Verify each small step and debug based on actual errors.
-- Ask small comprehension questions where useful.
-- Wait for confirmation before moving to the next major step.
-- Avoid dumping the entire application or jumping ahead.
-- Keep explanations short, simple, practical, and beginner-friendly.
-- Be skeptical of unnecessary complexity and explain real-world trade-offs.
+The following are planned capabilities, not all currently implemented:
 
-## Session handoff rule
+- [ ] Vendor Knowledge Base.
+- [ ] Vendor, model, validity, and applicability checks.
+- [ ] Improved evidence verification.
+- [ ] Human-review corrections reflected in the appropriate analysis results.
+- [ ] FastAPI endpoints for procurement analysis and review.
+- [ ] Streamlit frontend.
+- [ ] PDF report generation using ReportLab.
+- [ ] JSON report export.
+- [ ] Complete end-to-end procurement workflow.
+- [ ] Final procurement decision presented for human approval.
 
-At the end of a meaningful work session, update this file with:
-- What changed.
-- What was tested and the result.
-- Latest commit hash and branch, if known.
-- Current known issues.
-- Exact next step.
+---
 
-At the start of a new chat/session, read `PROJECT_GUIDE.md` and `PROJECT_STATUS.md` (and inspect the repository if possible) before continuing. If the status file and actual code/Git state disagree, trust the actual repository state and reconcile this file.
+## 10. Development and Collaboration Guidelines
+
+The project should be developed step by step.
+
+- Understand the concept before implementing it.
+- Explain why each important file exists.
+- Explain the data flow between components.
+- Provide exact PowerShell commands.
+- Test each feature before proceeding.
+- Debug using actual errors and outputs.
+- Keep implementation practical and avoid unnecessary complexity.
+- Do not introduce additional infrastructure without a clear requirement.
+- Update this document after every meaningful milestone.
+
+---
+
+## 11. Git Workflow
+
+For every substantial feature:
+
+1. Create a separate feature branch.
+2. Implement the feature.
+3. Add focused tests.
+4. Run the full test suite.
+5. Update `PROJECT_STATUS.md`.
+6. Review the complete source changes.
+7. Run Git whitespace and diff checks.
+8. Stage only intended files.
+9. Inspect the staged diff.
+10. Commit with a conventional commit message.
+11. Push the feature branch.
+12. Create and review a pull request.
+13. Merge the pull request.
+14. Pull the latest `main`.
+15. Update this status document.
+
+Never stage `.env`, `venv/`, runtime uploads, processed files, or secrets.
+
+Never claim a commit, push, or merge until it has been verified.
+
+---
+
+## 12. Immediate Next Steps
+
+### Current milestone: Complete LangGraph Git integration
+
+1. Update and save this `PROJECT_STATUS.md`.
+2. Verify Git status.
+3. Run `git diff --check`.
+4. Run `git diff --cached --check`.
+5. Review all LangGraph source files and tests.
+6. Stage the intended files.
+7. Inspect the staged diff.
+8. Commit using:
+
+```powershell
+git commit -m "feat: add LangGraph procurement orchestration"
+```
+
+9. Push the feature branch:
+
+```powershell
+git push -u origin feature/langgraph-orchestration
+```
+
+10. Create and review the pull request.
+11. Merge into `main`.
+12. Verify the merged Git state.
+
+### Next development milestone
+
+After LangGraph is merged, continue with the FastAPI procurement analysis and human-review endpoints, followed by the Streamlit frontend.
