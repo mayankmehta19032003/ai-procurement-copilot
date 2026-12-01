@@ -9,3 +9,5 @@ sentence-transformers
 faiss-cpu==1.16.0
 google-genai
 python-dotenv
+
+langgraph==1.2.24
