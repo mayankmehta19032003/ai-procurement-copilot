@@ -8,7 +8,6 @@ UNKNOWN = "Unknown"
 
 
 def _normalise(value: str) -> str:
-    """Normalise text for case-insensitive comparisons."""
     return " ".join(value.lower().strip().split())
 
 
@@ -16,41 +15,27 @@ def _get_sources(
     requirement_result: dict,
     vendor_result: dict,
     requirement_fields: list[str] | None = None,
-    vendor_fields: list[str] | None = None
+    vendor_fields: list[str] | None = None,
 ) -> list[dict]:
-    """Collect source document names and page numbers."""
     sources = []
-
     requirement_fields = requirement_fields or []
     vendor_fields = vendor_fields or []
 
-    requirement_filename = requirement_result.get("filename", "Unknown")
-    vendor_filename = vendor_result.get("filename", "Unknown")
-
-    requirement_field_sources = requirement_result.get(
-        "field_sources", {}
-    )
-    vendor_field_sources = vendor_result.get(
-        "field_sources", {}
-    )
-
     for field in requirement_fields:
-        for page in requirement_field_sources.get(field, []):
+        for page in requirement_result.get("field_sources", {}).get(field, []):
             source = {
-                "filename": requirement_filename,
-                "page_number": page
+                "filename": requirement_result.get("filename", "Unknown"),
+                "page_number": page,
             }
-
             if source not in sources:
                 sources.append(source)
 
     for field in vendor_fields:
-        for page in vendor_field_sources.get(field, []):
+        for page in vendor_result.get("field_sources", {}).get(field, []):
             source = {
-                "filename": vendor_filename,
-                "page_number": page
+                "filename": vendor_result.get("filename", "Unknown"),
+                "page_number": page,
             }
-
             if source not in sources:
                 sources.append(source)
 
@@ -63,53 +48,100 @@ def _result(
     actual,
     status: str,
     reason: str,
-    sources: list[dict]
+    sources: list[dict],
 ) -> dict:
-    """Create a consistent comparison result."""
     return {
         "criterion": criterion,
         "required": required,
         "actual": actual,
         "status": status,
         "reason": reason,
-        "sources": sources
+        "sources": sources,
     }
 
 
-def _get_spec(
-    specifications: dict,
-    keywords: list[str]
-) -> str | None:
-    """Find a technical specification using its key or value."""
+def _get_spec(specifications: dict, keywords: list[str]) -> str | None:
     for key, value in specifications.items():
         searchable_text = f"{key} {value}".lower()
-
         if any(keyword in searchable_text for keyword in keywords):
             return str(value)
-
     return None
 
 
+def _apply_evidence_overrides(
+    vendor: dict,
+    overrides: dict,
+) -> tuple[dict, set[str]]:
+    """Apply reviewer evidence to a copy of the extracted vendor record."""
+
+    updated_vendor = {
+        **vendor,
+        "technical_specifications": {
+            **(vendor.get("technical_specifications") or {})
+        },
+    }
+
+    applied_fields = set()
+
+    direct_fields = {
+        "product_name",
+        "quotation_amount",
+        "warranty_months",
+        "delivery_days",
+    }
+
+    specification_fields = {
+        "processor": "Processor",
+        "ram": "RAM",
+        "storage": "Storage",
+        "operating_system": "Operating System",
+        "wifi": "Wi-Fi",
+        "manufacturer_support": "Manufacturer Support",
+    }
+
+    for field, value in overrides.items():
+
+        if field in direct_fields:
+            updated_vendor[field] = value
+            applied_fields.add(field)
+
+        elif field == "technical_specifications":
+            if not isinstance(value, dict):
+                raise ValueError(
+                    "technical_specifications evidence must be a dictionary."
+                )
+
+            updated_vendor["technical_specifications"].update(value)
+            applied_fields.add("technical_specifications")
+
+        elif field in specification_fields:
+            updated_vendor["technical_specifications"][
+                specification_fields[field]
+            ] = value
+
+            applied_fields.add(field)
+
+        else:
+            raise ValueError(f"Unsupported evidence field: {field}")
+
+    return updated_vendor, applied_fields
+
+
 def _parse_capacity(value) -> float | None:
-    """Convert RAM and storage values into GB."""
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return float(value)
 
     if not isinstance(value, str):
         return None
 
-    match = re.search(
-        r"(\d+(?:\.\d+)?)\s*(tb|gb)?",
-        value.lower()
-    )
+    match = re.search(r"(\d+(?:\.\d+)?)\s*(tb|gb)?", value.lower())
 
     if not match:
         return None
 
     amount = float(match.group(1))
-    unit = match.group(2)
 
-    if unit == "tb":
+    if match.group(2) == "tb":
         amount *= 1024
 
     return amount
@@ -122,34 +154,25 @@ def _compare_capacity(
     requirement_result: dict,
     vendor_result: dict,
     requirement_field: str,
-    vendor_field: str
+    vendor_field: str,
 ) -> dict:
-    """Compare RAM or storage capacity."""
     sources = _get_sources(
         requirement_result,
         vendor_result,
         [requirement_field],
-        [vendor_field]
+        [vendor_field],
     )
 
     if required is None:
         return _result(
-            criterion,
-            required,
-            actual,
-            UNKNOWN,
-            "The requirement value is missing.",
-            sources
+            criterion, required, actual, UNKNOWN,
+            "The requirement value is missing.", sources,
         )
 
     if actual is None:
         return _result(
-            criterion,
-            required,
-            actual,
-            UNKNOWN,
-            "The vendor has not provided this information.",
-            sources
+            criterion, required, actual, UNKNOWN,
+            "The vendor has not provided this information.", sources,
         )
 
     required_value = _parse_capacity(required)
@@ -157,12 +180,9 @@ def _compare_capacity(
 
     if required_value is None or actual_value is None:
         return _result(
-            criterion,
-            required,
-            actual,
-            UNKNOWN,
+            criterion, required, actual, UNKNOWN,
             "The capacity value could not be reliably interpreted.",
-            sources
+            sources,
         )
 
     status = PASS if actual_value >= required_value else FAIL
@@ -172,12 +192,7 @@ def _compare_capacity(
     )
 
     return _result(
-        criterion,
-        required,
-        actual,
-        status,
-        reason,
-        sources
+        criterion, required, actual, status, reason, sources,
     )
 
 
@@ -185,14 +200,13 @@ def _compare_processor(
     required: str | None,
     actual: str | None,
     requirement_result: dict,
-    vendor_result: dict
+    vendor_result: dict,
 ) -> dict:
-    """Apply a conservative Intel processor compatibility rule."""
     sources = _get_sources(
         requirement_result,
         vendor_result,
         ["required_processor"],
-        ["technical_specifications"]
+        ["technical_specifications"],
     )
 
     criterion = "processor"
@@ -200,51 +214,45 @@ def _compare_processor(
     if not required:
         return _result(
             criterion, required, actual, UNKNOWN,
-            "The required processor is not specified.",
-            sources
+            "The required processor is not specified.", sources,
         )
 
     if not actual:
         return _result(
             criterion, required, actual, UNKNOWN,
-            "The vendor has not specified a processor.",
-            sources
+            "The vendor has not specified a processor.", sources,
         )
-
-    required_text = required.lower()
-    actual_text = actual.lower()
 
     required_match = re.search(
         r"i([3579]).*?(\d{1,2})(?:st|nd|rd|th)\s+generation",
-        required_text
+        required.lower(),
     )
 
     actual_match = re.search(
         r"i([3579])\s*[- ]\s*(\d{4,5})",
-        actual_text
+        actual.lower(),
     )
 
-    if "intel" not in actual_text:
+    if "intel" not in actual.lower():
         return _result(
             criterion, required, actual, UNKNOWN,
             "This processor family needs an approved equivalence policy "
             "before it can be compared reliably.",
-            sources
+            sources,
         )
 
     if not required_match or not actual_match:
         return _result(
             criterion, required, actual, UNKNOWN,
             "The processor model or generation could not be reliably parsed.",
-            sources
+            sources,
         )
 
     required_tier = int(required_match.group(1))
     required_generation = int(required_match.group(2))
 
     actual_tier = int(actual_match.group(1))
-    model_number = actual_match.group(2)
-    actual_generation = int(model_number[:2])
+    actual_generation = int(actual_match.group(2)[:2])
 
     if (
         actual_generation >= required_generation
@@ -265,7 +273,7 @@ def _compare_processor(
         )
 
     return _result(
-        criterion, required, actual, status, reason, sources
+        criterion, required, actual, status, reason, sources,
     )
 
 
@@ -277,28 +285,25 @@ def _compare_numeric(
     requirement_result: dict,
     vendor_result: dict,
     requirement_field: str,
-    vendor_field: str
+    vendor_field: str,
 ) -> dict:
-    """Compare numeric commercial requirements."""
     sources = _get_sources(
         requirement_result,
         vendor_result,
         [requirement_field],
-        [vendor_field]
+        [vendor_field],
     )
 
     if required is None:
         return _result(
             criterion, required, actual, UNKNOWN,
-            "The requirement value is missing.",
-            sources
+            "The requirement value is missing.", sources,
         )
 
     if actual is None:
         return _result(
             criterion, required, actual, UNKNOWN,
-            "The vendor has not provided this information.",
-            sources
+            "The vendor has not provided this information.", sources,
         )
 
     if comparison == "maximum":
@@ -314,7 +319,7 @@ def _compare_numeric(
         actual,
         status,
         f"Vendor offers {actual}; the required value is {rule} {required}.",
-        sources
+        sources,
     )
 
 
@@ -322,16 +327,15 @@ def _compare_additional_requirement(
     requirement: str,
     specifications: dict,
     requirement_result: dict,
-    vendor_result: dict
+    vendor_result: dict,
 ) -> dict:
-    """Compare supported additional technical requirements."""
     text = requirement.lower()
 
     sources = _get_sources(
         requirement_result,
         vendor_result,
         ["additional_requirements"],
-        ["technical_specifications"]
+        ["technical_specifications"],
     )
 
     actual = None
@@ -347,16 +351,18 @@ def _compare_additional_requirement(
             if "wi-fi 6" in combined or "wifi 6" in combined:
                 status = PASS
                 reason = "Vendor specifies Wi-Fi 6."
+
             elif "wi-fi 5" in combined or "wifi 5" in combined:
                 status = FAIL
                 reason = "Vendor specifies Wi-Fi 5, not Wi-Fi 6."
+
             else:
                 reason = "The Wi-Fi version is unclear."
 
     elif "windows 11 pro" in text:
         actual = _get_spec(
             specifications,
-            ["operating system", "windows"]
+            ["operating system", "windows"],
         )
 
         if actual:
@@ -365,16 +371,18 @@ def _compare_additional_requirement(
             if "windows 11 pro" in combined:
                 status = PASS
                 reason = "Vendor specifies Windows 11 Pro."
+
             elif "windows" in combined:
                 status = FAIL
                 reason = "Vendor specifies a different Windows version."
+
             else:
                 reason = "The operating system is unclear."
 
     elif "manufacturer support" in text:
         actual = _get_spec(
             specifications,
-            ["manufacturer support", "manufacturer service"]
+            ["manufacturer support", "manufacturer service"],
         )
 
         if actual:
@@ -382,7 +390,7 @@ def _compare_additional_requirement(
 
             duration_match = re.search(
                 r"(\d+(?:\.\d+)?)\s*(year|years|month|months)",
-                combined
+                combined,
             )
 
             if "support" in combined and duration_match:
@@ -415,20 +423,22 @@ def _compare_additional_requirement(
         actual,
         status,
         reason,
-        sources
+        sources,
     )
 
 
 def compare_vendors(
     requirement_result: dict,
-    vendor_result: dict
+    vendor_result: dict,
+    evidence_overrides: dict | None = None,
 ) -> dict:
     """
-    Compare every extracted vendor against procurement requirements.
+    Compare vendors against procurement requirements.
 
-    Returns individual criterion results and overall statuses.
-    Does not select or approve a vendor.
+    Human evidence is applied to a temporary copy of vendor data.
+    Original extracted PDF data is never modified.
     """
+
     if not isinstance(requirement_result, dict):
         raise TypeError("Requirement result must be a dictionary.")
 
@@ -444,21 +454,40 @@ def compare_vendors(
     if not isinstance(vendors, list) or not vendors:
         raise ValueError("No vendor records were provided.")
 
+    evidence_overrides = evidence_overrides or {}
+
+    if not isinstance(evidence_overrides, dict):
+        raise TypeError("Evidence overrides must be a dictionary.")
+
     comparisons = []
 
     for vendor_record in vendors:
+
         if not isinstance(vendor_record, dict):
             raise ValueError("Each vendor record must be a dictionary.")
 
-        vendor = vendor_record.get("vendor")
+        original_vendor = vendor_record.get("vendor")
 
-        if not isinstance(vendor, dict):
+        if not isinstance(original_vendor, dict):
             raise ValueError("Vendor information is missing or invalid.")
 
-        # FIX: Add the parent vendor PDF filename to the source record.
+        vendor_name = original_vendor.get("vendor_name") or "Unknown vendor"
+
+        overrides = evidence_overrides.get(vendor_name, {})
+
+        if not isinstance(overrides, dict):
+            raise ValueError(
+                f"Evidence for {vendor_name} must be a dictionary."
+            )
+
+        vendor, human_evidence_fields = _apply_evidence_overrides(
+            original_vendor,
+            overrides,
+        )
+
         vendor_source_record = {
             **vendor_record,
-            "filename": vendor_result.get("filename", "Unknown")
+            "filename": vendor_result.get("filename", "Unknown"),
         }
 
         specifications = vendor.get("technical_specifications") or {}
@@ -478,15 +507,17 @@ def compare_vendors(
             requirement_result,
             vendor_source_record,
             ["product_name"],
-            ["product_name"]
+            ["product_name"],
         )
 
         if not required_product or not actual_product:
             product_status = UNKNOWN
             product_reason = "Product information is missing."
+
         elif _normalise(required_product) == _normalise(actual_product):
             product_status = PASS
             product_reason = "Vendor offers the required product."
+
         else:
             product_status = FAIL
             product_reason = (
@@ -499,7 +530,7 @@ def compare_vendors(
             actual_product,
             product_status,
             product_reason,
-            product_sources
+            product_sources,
         ))
 
         # RAM
@@ -512,13 +543,13 @@ def compare_vendors(
             requirement_result,
             vendor_source_record,
             "minimum_ram_gb",
-            "technical_specifications"
+            "technical_specifications",
         ))
 
         # Storage
         actual_storage = _get_spec(
             specifications,
-            ["storage", "ssd", "hard drive"]
+            ["storage", "ssd", "hard drive"],
         )
 
         criteria.append(_compare_capacity(
@@ -528,20 +559,20 @@ def compare_vendors(
             requirement_result,
             vendor_source_record,
             "minimum_storage_gb",
-            "technical_specifications"
+            "technical_specifications",
         ))
 
         # Processor
         actual_processor = _get_spec(
             specifications,
-            ["processor", "cpu"]
+            ["processor", "cpu"],
         )
 
         criteria.append(_compare_processor(
             requirements.get("required_processor"),
             actual_processor,
             requirement_result,
-            vendor_source_record
+            vendor_source_record,
         ))
 
         # Price
@@ -553,7 +584,7 @@ def compare_vendors(
             requirement_result,
             vendor_source_record,
             "maximum_budget",
-            "quotation_amount"
+            "quotation_amount",
         ))
 
         # Warranty
@@ -565,7 +596,7 @@ def compare_vendors(
             requirement_result,
             vendor_source_record,
             "minimum_warranty_months",
-            "warranty_months"
+            "warranty_months",
         ))
 
         # Delivery
@@ -577,21 +608,51 @@ def compare_vendors(
             requirement_result,
             vendor_source_record,
             "maximum_delivery_days",
-            "delivery_days"
+            "delivery_days",
         ))
 
         # Additional requirements
-        additional_requirements = requirements.get(
-            "additional_requirements", []
-        )
-
-        for requirement in additional_requirements:
+        for requirement in requirements.get("additional_requirements", []):
             criteria.append(_compare_additional_requirement(
                 requirement,
                 specifications,
                 requirement_result,
-                vendor_source_record
+                vendor_source_record,
             ))
+
+        # Identify criteria that used human-provided evidence.
+        human_field_criteria = {
+            "product_name": {"product_name"},
+            "minimum_ram_gb": {"ram", "technical_specifications"},
+            "minimum_storage_gb": {"storage", "technical_specifications"},
+            "processor": {"processor", "technical_specifications"},
+            "maximum_budget": {"quotation_amount"},
+            "minimum_warranty_months": {"warranty_months"},
+            "maximum_delivery_days": {"delivery_days"},
+        }
+
+        for criterion in criteria:
+            criterion_name = criterion["criterion"]
+            relevant_fields = human_field_criteria.get(
+                criterion_name,
+                set(),
+            )
+
+            is_human_evidence = bool(
+                relevant_fields.intersection(human_evidence_fields)
+            )
+
+            if (
+                "manufacturer support" in criterion_name.lower()
+                and "manufacturer_support" in human_evidence_fields
+            ):
+                is_human_evidence = True
+
+            if is_human_evidence:
+                criterion["sources"].append({
+                    "source_type": "human_provided",
+                    "description": "Value entered during human review",
+                })
 
         statuses = [item["status"] for item in criteria]
 
@@ -603,12 +664,14 @@ def compare_vendors(
             overall_status = PASS
 
         comparisons.append({
-            "vendor_name": vendor.get("vendor_name") or "Unknown vendor",
+            "vendor_name": vendor_name,
             "quotation_amount": vendor.get("quotation_amount"),
             "payment_terms": vendor.get("payment_terms"),
             "overall_status": overall_status,
-            "requires_review": UNKNOWN in statuses,
-            "criteria": criteria
+            "requires_review": (
+    overall_status != FAIL and UNKNOWN in statuses
+),
+            "criteria": criteria,
         })
 
     return {
@@ -617,5 +680,5 @@ def compare_vendors(
         "decision_note": (
             "These results are an evidence-based comparison, not an "
             "automatic vendor approval or procurement decision."
-        )
+        ),
     }

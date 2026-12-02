@@ -9,6 +9,7 @@ from app.graph.nodes import (
     risk_node,
     combine_node,
     human_review_node,
+    apply_evidence_node,
     route_after_combine,
 )
 
@@ -29,19 +30,20 @@ def build_procurement_graph():
     workflow.add_node("risk", risk_node)
     workflow.add_node("combine", combine_node)
     workflow.add_node("human_review", human_review_node)
+    workflow.add_node("apply_evidence", apply_evidence_node)
 
-    # Run the three analysis branches in parallel
+    # Initial parallel analysis
     workflow.add_edge(START, "compliance")
     workflow.add_edge(START, "commercial")
     workflow.add_edge(START, "risk")
 
-    # Wait for all branches before combining
+    # Wait for all three branches
     workflow.add_edge(
         ["compliance", "commercial", "risk"],
         "combine",
     )
 
-    # Decide whether human review is needed
+    # Route after combining results
     workflow.add_conditional_edges(
         "combine",
         route_after_combine,
@@ -51,7 +53,12 @@ def build_procurement_graph():
         },
     )
 
-    # Finish after human review
-    workflow.add_edge("human_review", END)
+    # After receiving human evidence, reevaluate vendors.
+    workflow.add_edge("human_review", "apply_evidence")
+
+    # Run all three analysis branches again.
+    workflow.add_edge("apply_evidence", "compliance")
+    workflow.add_edge("apply_evidence", "commercial")
+    workflow.add_edge("apply_evidence", "risk")
 
     return workflow.compile(checkpointer=checkpointer)

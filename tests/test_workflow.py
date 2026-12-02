@@ -95,7 +95,7 @@ def test_procurement_graph_preserves_vendor_statuses():
     assert vendors[0]["requires_review"] is True
 
     assert vendors[1]["overall_status"] == "Fail"
-    assert vendors[1]["requires_review"] is True
+    assert vendors[1]["requires_review"] is False
 
 
 def test_procurement_graph_returns_all_analysis_results():

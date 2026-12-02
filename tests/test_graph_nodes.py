@@ -1,8 +1,14 @@
 
+import copy
+
 import pytest
+
+import app.graph.nodes as nodes
 
 from app.graph.nodes import (
     _get_status,
+    _apply_unavailable_decisions,
+    apply_evidence_node,
     compliance_node,
     commercial_node,
     risk_node,
@@ -177,3 +183,162 @@ def test_get_status_rejects_non_dictionary_criterion():
         match="Each criterion must be a dictionary",
     ):
         _get_status(criteria)
+
+
+def test_unavailable_evidence_marks_criterion_as_human_declared_failure():
+    comparison_result = {
+        "comparisons": [
+            {
+                "vendor_name": "Alpha Technologies",
+                "overall_status": "Unknown",
+                "requires_review": True,
+                "criteria": [
+                    {
+                        "criterion": "minimum_warranty_months",
+                        "status": "Unknown",
+                        "required": 24,
+                        "actual": None,
+                        "reason": "Warranty information is missing.",
+                        "sources": [],
+                    }
+                ],
+            }
+        ]
+    }
+
+    result = _apply_unavailable_decisions(
+        comparison_result,
+        {
+            "Alpha Technologies": {"warranty_months"}
+        },
+    )
+
+    vendor = result["comparisons"][0]
+    criterion = vendor["criteria"][0]
+
+    assert criterion["status"] == "Fail"
+    assert vendor["overall_status"] == "Fail"
+    assert vendor["requires_review"] is False
+
+    assert "marked this evidence as unavailable" in criterion["reason"]
+
+    assert any(
+        source.get("source_type") == "human_unavailable"
+        for source in criterion["sources"]
+    )
+
+
+def test_unavailable_decision_is_preserved_in_later_review_round(
+    monkeypatch,
+):
+    original_comparison = {
+        "comparisons": [
+            {
+                "vendor_name": "Alpha Technologies",
+                "overall_status": "Unknown",
+                "requires_review": True,
+                "criteria": [
+                    {
+                        "criterion": "minimum_warranty_months",
+                        "status": "Unknown",
+                        "required": 24,
+                        "actual": None,
+                        "reason": "Warranty information is missing.",
+                        "sources": [],
+                    }
+                ],
+            },
+            {
+                "vendor_name": "Beta Systems",
+                "overall_status": "Unknown",
+                "requires_review": True,
+                "criteria": [
+                    {
+                        "criterion": "Minimum one-year manufacturer support.",
+                        "status": "Unknown",
+                        "required": "At least one year",
+                        "actual": None,
+                        "reason": "Manufacturer support information is missing.",
+                        "sources": [],
+                    }
+                ],
+            },
+        ]
+    }
+
+    requirement_result = {"requirements": {}}
+
+    vendor_result = {
+        "vendors": [
+            {"vendor": {"vendor_name": "Alpha Technologies"}},
+            {"vendor": {"vendor_name": "Beta Systems"}},
+        ]
+    }
+
+    monkeypatch.setattr(
+        nodes,
+        "compare_vendors",
+        lambda **kwargs: copy.deepcopy(original_comparison),
+    )
+
+    # First review round: Alpha's warranty evidence is unavailable.
+    first_result = apply_evidence_node({
+        "requirement_result": requirement_result,
+        "vendor_result": vendor_result,
+        "comparison_result": copy.deepcopy(original_comparison),
+        "human_review_result": {
+            "evidence": [
+                {
+                    "vendor_name": "Alpha Technologies",
+                    "values": {},
+                    "unavailable_fields": ["warranty_months"],
+                }
+            ]
+        },
+    })
+
+    alpha_after_first_round = next(
+        vendor
+        for vendor in first_result["comparison_result"]["comparisons"]
+        if vendor["vendor_name"] == "Alpha Technologies"
+    )
+
+    assert alpha_after_first_round["overall_status"] == "Fail"
+
+    # Second review round: Beta supplies its missing evidence.
+    second_result = apply_evidence_node({
+        "requirement_result": requirement_result,
+        "vendor_result": vendor_result,
+        "comparison_result": first_result["comparison_result"],
+        "evidence_overrides": first_result["evidence_overrides"],
+        "human_review_result": {
+            "evidence": [
+                {
+                    "vendor_name": "Beta Systems",
+                    "values": {
+                        "manufacturer_support": "1 year manufacturer support"
+                    },
+                    "unavailable_fields": [],
+                }
+            ]
+        },
+    })
+
+    comparisons = second_result["comparison_result"]["comparisons"]
+
+    alpha = next(
+        vendor
+        for vendor in comparisons
+        if vendor["vendor_name"] == "Alpha Technologies"
+    )
+
+    alpha_warranty = alpha["criteria"][0]
+
+    assert alpha["overall_status"] == "Fail"
+    assert alpha_warranty["status"] == "Fail"
+
+    assert any(
+        source.get("source_type") == "human_unavailable"
+        for source in alpha_warranty["sources"]
+    )
+

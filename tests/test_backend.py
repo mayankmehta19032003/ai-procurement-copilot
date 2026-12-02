@@ -23,6 +23,20 @@ def valid_pdf():
     return b"%PDF-1.4\nMock PDF content\n"
 
 
+def valid_evidence():
+    """Return a valid human evidence payload."""
+    return {
+        "evidence": [
+            {
+                "vendor_name": "Alpha Technologies",
+                "values": {
+                    "manufacturer_support": "1 year manufacturer support"
+                },
+            }
+        ]
+    }
+
+
 def test_home_endpoint(client):
     response = client.get("/")
 
@@ -67,7 +81,6 @@ def test_analysis_accepts_valid_pdfs(client, monkeypatch):
     assert data["status"] == "queued"
     assert data["thread_id"] in backend.jobs
 
-    # TestClient executes background tasks before returning.
     assert backend.jobs[data["thread_id"]]["status"] == "awaiting_review"
 
 
@@ -178,15 +191,7 @@ def test_review_rejected_when_job_is_not_waiting(client):
 
     response = client.post(
         f"/api/procurement/{thread_id}/review",
-        json={
-            "decisions": [
-                {
-                    "vendor_name": "Alpha Technologies",
-                    "decision": "verified",
-                    "comments": "Checked",
-                }
-            ]
-        },
+        json=valid_evidence(),
     )
 
     assert response.status_code == 409
@@ -205,35 +210,27 @@ def test_review_resumes_workflow(client, monkeypatch):
     expected_result = {
         "review_status": "completed",
         "human_review_result": {
-            "decisions": [
-                {
-                    "vendor_name": "Alpha Technologies",
-                    "decision": "verified",
-                    "comments": "Checked",
-                }
-            ]
+            "evidence": valid_evidence()["evidence"]
         },
         "review_required": False,
         "final_result": {"total_vendors": 1, "vendors": []},
     }
 
+    captured = {}
+
+    def mock_resume(**kwargs):
+        captured.update(kwargs)
+        return expected_result
+
     monkeypatch.setattr(
         backend,
         "resume_procurement_review",
-        lambda **kwargs: expected_result,
+        mock_resume,
     )
 
     response = client.post(
         f"/api/procurement/{thread_id}/review",
-        json={
-            "decisions": [
-                {
-                    "vendor_name": "Alpha Technologies",
-                    "decision": "verified",
-                    "comments": "Checked",
-                }
-            ]
-        },
+        json=valid_evidence(),
     )
 
     assert response.status_code == 200
@@ -241,8 +238,11 @@ def test_review_resumes_workflow(client, monkeypatch):
     assert response.json()["review_status"] == "completed"
     assert response.json()["review_required"] is False
 
+    assert captured["thread_id"] == thread_id
+    assert captured["review_data"] == valid_evidence()
 
-def test_review_rejects_unsupported_decision(client):
+
+def test_review_rejects_old_decision_payload(client):
     thread_id = "test-thread"
 
     backend.jobs[thread_id] = {
@@ -258,11 +258,28 @@ def test_review_rejects_unsupported_decision(client):
             "decisions": [
                 {
                     "vendor_name": "Alpha Technologies",
-                    "decision": "approved",
-                    "comments": "Looks good",
+                    "decision": "verified",
                 }
             ]
         },
+    )
+
+    assert response.status_code == 422
+
+
+def test_review_rejects_empty_evidence(client):
+    thread_id = "test-thread"
+
+    backend.jobs[thread_id] = {
+        "thread_id": thread_id,
+        "status": "awaiting_review",
+        "result": {},
+        "error": None,
+    }
+
+    response = client.post(
+        f"/api/procurement/{thread_id}/review",
+        json={"evidence": []},
     )
 
     assert response.status_code == 422
@@ -292,34 +309,17 @@ def test_review_returns_400_for_invalid_review_data(
 
     response = client.post(
         f"/api/procurement/{thread_id}/review",
-        json={
-            "decisions": [
-                {
-                    "vendor_name": "Unknown Vendor",
-                    "decision": "verified",
-                    "comments": "Checked",
-                }
-            ]
-        },
+        json=valid_evidence(),
     )
 
     assert response.status_code == 400
     assert "Vendor is not pending review" in response.json()["detail"]
 
 
-
 def test_review_returns_404_for_unknown_job(client):
     response = client.post(
         "/api/procurement/unknown-id/review",
-        json={
-            "decisions": [
-                {
-                    "vendor_name": "Alpha Technologies",
-                    "decision": "verified",
-                    "comments": "Checked",
-                }
-            ]
-        },
+        json=valid_evidence(),
     )
 
     assert response.status_code == 404
