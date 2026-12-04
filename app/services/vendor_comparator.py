@@ -328,6 +328,7 @@ def _compare_additional_requirement(
     specifications: dict,
     requirement_result: dict,
     vendor_result: dict,
+    manufacturer_support_human_provided: bool = False,
 ) -> dict:
     text = requirement.lower()
 
@@ -337,6 +338,19 @@ def _compare_additional_requirement(
         ["additional_requirements"],
         ["technical_specifications"],
     )
+
+    # A generic technical-specification page is not evidence of
+    # manufacturer support when that value came from human review.
+    if (
+        "manufacturer support" in text
+        and manufacturer_support_human_provided
+    ):
+        sources = _get_sources(
+            requirement_result,
+            vendor_result,
+            ["additional_requirements"],
+            [],
+        )
 
     actual = None
     status = UNKNOWN
@@ -576,7 +590,7 @@ def compare_vendors(
         ))
 
         # Price
-        criteria.append(_compare_numeric(
+        price_criterion = _compare_numeric(
             "maximum_budget",
             requirements.get("maximum_budget"),
             vendor.get("quotation_amount"),
@@ -585,7 +599,26 @@ def compare_vendors(
             vendor_source_record,
             "maximum_budget",
             "quotation_amount",
-        ))
+        )
+
+        # Show extraction conflict details unless a human supplied the price.
+        if (
+            vendor.get("quotation_amount") is None
+            and "quotation_amount" not in human_evidence_fields
+        ):
+            field_issues = vendor_source_record.get("field_issues", {})
+            price_issue = (
+                field_issues.get("quotation_amount", {})
+                if isinstance(field_issues, dict)
+                else {}
+            )
+
+            if isinstance(price_issue, dict):
+                issue_reason = price_issue.get("reason")
+                if isinstance(issue_reason, str) and issue_reason.strip():
+                    price_criterion["reason"] = issue_reason.strip()
+
+        criteria.append(price_criterion)
 
         # Warranty
         criteria.append(_compare_numeric(
@@ -618,6 +651,9 @@ def compare_vendors(
                 specifications,
                 requirement_result,
                 vendor_source_record,
+                manufacturer_support_human_provided=(
+                    "manufacturer_support" in human_evidence_fields
+                ),
             ))
 
         # Identify criteria that used human-provided evidence.
@@ -669,8 +705,8 @@ def compare_vendors(
             "payment_terms": vendor.get("payment_terms"),
             "overall_status": overall_status,
             "requires_review": (
-    overall_status != FAIL and UNKNOWN in statuses
-),
+                overall_status != FAIL and UNKNOWN in statuses
+            ),
             "criteria": criteria,
         })
 

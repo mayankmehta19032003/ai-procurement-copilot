@@ -1,0 +1,437 @@
+{
+  "filename": "all_vendors.pdf",
+  "total_pages": 6,
+  "total_vendors": 10,
+  "pages_processed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "vendors": [
+    {
+      "vendor": {
+        "vendor_name": "Layout One Technologies",
+        "product_name": "Business Laptop",
+        "quotation_amount": 61000.0,
+        "warranty_months": 24,
+        "delivery_days": 10,
+        "payment_terms": "50% advance, 50% on delivery",
+        "technical_specifications": {
+          "RAM": "16 GB",
+          "STORAGE": "512 GB SSD",
+          "PROCESSOR": "Intel Core i5-1335U",
+          "OPERATING SYSTEM": "Windows 11 Pro",
+          "CONNECTIVITY": "Wi-Fi 6"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          1
+        ],
+        "product_name": [
+          1
+        ],
+        "quotation_amount": [
+          1
+        ],
+        "warranty_months": [
+          1
+        ],
+        "delivery_days": [
+          1
+        ],
+        "payment_terms": [
+          1
+        ],
+        "technical_specifications": [
+          1
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "Layout Two Systems",
+        "product_name": "Business Laptop",
+        "quotation_amount": 62500.0,
+        "warranty_months": 36,
+        "delivery_days": 14,
+        "payment_terms": "Net 30 days",
+        "technical_specifications": {
+          "Processor": "Intel Core i5-1340P",
+          "Storage": "1 TB SSD",
+          "Connectivity": "Wi-Fi 6",
+          "Memory": "16 GB RAM",
+          "OS": "Windows 11 Pro"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          1
+        ],
+        "product_name": [
+          1
+        ],
+        "quotation_amount": [
+          1
+        ],
+        "warranty_months": [
+          1
+        ],
+        "delivery_days": [
+          1
+        ],
+        "payment_terms": [
+          1
+        ],
+        "technical_specifications": [
+          1
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "Layout Three Enterprises",
+        "product_name": "Business Laptop",
+        "quotation_amount": 58999.5,
+        "warranty_months": 24,
+        "delivery_days": 7,
+        "payment_terms": "100% advance",
+        "technical_specifications": {
+          "Memory installed": "8 GB",
+          "Drive": "512 GB Solid State Drive",
+          "CPU": "Intel Core i5-1235U",
+          "Wireless": "Wi-Fi 6",
+          "Software": "Windows 11 Pro"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          2
+        ],
+        "product_name": [
+          2
+        ],
+        "quotation_amount": [
+          2
+        ],
+        "warranty_months": [
+          2
+        ],
+        "delivery_days": [
+          2
+        ],
+        "payment_terms": [
+          2
+        ],
+        "technical_specifications": [
+          2
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "LAYOUT FOUR SOLUTIONS",
+        "product_name": "Business Laptop",
+        "quotation_amount": 64000.0,
+        "warranty_months": 12,
+        "delivery_days": 21,
+        "payment_terms": "50% advance, balance before dispatch",
+        "technical_specifications": {
+          "RAM": "32 GB",
+          "Storage": "1 TB SSD",
+          "Processor": "AMD Ryzen 7 7730U",
+          "Operating System": "Windows 11 Pro",
+          "Connectivity": "Wi-Fi 6"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          2
+        ],
+        "product_name": [
+          2
+        ],
+        "quotation_amount": [
+          2
+        ],
+        "warranty_months": [
+          2
+        ],
+        "delivery_days": [
+          2
+        ],
+        "payment_terms": [
+          2
+        ],
+        "technical_specifications": [
+          2,
+          3
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "LAYOUT FIVE TECHNOLOGIES",
+        "product_name": "Business Laptop",
+        "quotation_amount": 60000.0,
+        "warranty_months": 24,
+        "delivery_days": 10,
+        "payment_terms": "Net 15 days",
+        "technical_specifications": {
+          "Processor": "Intel Core i5-13420H",
+          "RAM": "16 GB",
+          "Storage": "512 GB SSD",
+          "Operating System": "Windows 11 Pro",
+          "Connectivity": "Wi-Fi 6"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          3
+        ],
+        "product_name": [
+          3
+        ],
+        "quotation_amount": [
+          3
+        ],
+        "warranty_months": [
+          3
+        ],
+        "delivery_days": [
+          3
+        ],
+        "payment_terms": [
+          3
+        ],
+        "technical_specifications": [
+          3
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "Layout Six Systems",
+        "product_name": "Business Laptop",
+        "quotation_amount": 61500.0,
+        "warranty_months": null,
+        "delivery_days": 8,
+        "payment_terms": "100% on delivery",
+        "technical_specifications": {
+          "RAM": "16 GB",
+          "Storage": "512 GB SSD",
+          "Processor": "Intel Core i5-1335U",
+          "OS": "Windows 11 Pro",
+          "Wireless": "Wi-Fi 6"
+        },
+        "requires_review": true
+      },
+      "field_sources": {
+        "vendor_name": [
+          3
+        ],
+        "product_name": [
+          3
+        ],
+        "quotation_amount": [
+          3
+        ],
+        "warranty_months": [],
+        "delivery_days": [
+          3
+        ],
+        "payment_terms": [
+          3
+        ],
+        "technical_specifications": [
+          3
+        ]
+      },
+      "missing_fields": [
+        "warranty_months"
+      ]
+    },
+    {
+      "vendor": {
+        "vendor_name": "LAYOUT SEVEN COMPUTERS",
+        "product_name": "Business Laptop",
+        "quotation_amount": 63000.0,
+        "warranty_months": 36,
+        "delivery_days": null,
+        "payment_terms": "50% advance and 50% after installation",
+        "technical_specifications": {
+          "Memory": "16 GB RAM",
+          "Storage capacity": "1 TB SSD",
+          "Processor": "Intel Core i7-1355U",
+          "Operating system": "Windows 11 Pro",
+          "Connectivity": "Wi-Fi 6"
+        },
+        "requires_review": true
+      },
+      "field_sources": {
+        "vendor_name": [
+          4
+        ],
+        "product_name": [
+          4
+        ],
+        "quotation_amount": [
+          4
+        ],
+        "warranty_months": [
+          4
+        ],
+        "delivery_days": [],
+        "payment_terms": [
+          4
+        ],
+        "technical_specifications": [
+          4
+        ]
+      },
+      "missing_fields": [
+        "delivery_days"
+      ]
+    },
+    {
+      "vendor": {
+        "vendor_name": "Layout Eight Enterprises",
+        "product_name": "Business Laptop",
+        "quotation_amount": 60500.0,
+        "warranty_months": 24,
+        "delivery_days": 12,
+        "payment_terms": "Net 30 days",
+        "technical_specifications": {
+          "RAM": "16 GB",
+          "Storage": "512 GB SSD",
+          "CPU": "Intel Core i5-1340P",
+          "Operating System": "Windows 11 Pro",
+          "Wireless Connectivity": "Wi-Fi 6"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          4
+        ],
+        "product_name": [
+          4
+        ],
+        "quotation_amount": [
+          4
+        ],
+        "warranty_months": [
+          4
+        ],
+        "delivery_days": [
+          5
+        ],
+        "payment_terms": [
+          4
+        ],
+        "technical_specifications": [
+          4
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "Layout Nine Technologies",
+        "product_name": "Business Laptop",
+        "quotation_amount": 62000.0,
+        "warranty_months": 24,
+        "delivery_days": 10,
+        "payment_terms": "50% advance, 50% on delivery",
+        "technical_specifications": {
+          "RAM": "16 GB",
+          "Storage": "512 GB SSD",
+          "Processor": "Intel Core i5-1335U",
+          "OS": "Windows 11 Pro",
+          "Connectivity": "Wi-Fi 6"
+        },
+        "requires_review": false
+      },
+      "field_sources": {
+        "vendor_name": [
+          5
+        ],
+        "product_name": [
+          5
+        ],
+        "quotation_amount": [
+          5
+        ],
+        "warranty_months": [
+          5
+        ],
+        "delivery_days": [
+          5
+        ],
+        "payment_terms": [
+          5
+        ],
+        "technical_specifications": [
+          5
+        ]
+      },
+      "missing_fields": []
+    },
+    {
+      "vendor": {
+        "vendor_name": "Layout Ten Systems",
+        "product_name": "Business Laptop",
+        "quotation_amount": null,
+        "warranty_months": 24,
+        "delivery_days": 10,
+        "payment_terms": "Net 15 days",
+        "technical_specifications": {
+          "RAM": "16 GB",
+          "Storage": "512 GB SSD",
+          "Processor": "Intel Core i5-1335U",
+          "Operating System": "Windows 11 Pro",
+          "Connectivity": "Wi-Fi 6"
+        },
+        "requires_review": true
+      },
+      "field_sources": {
+        "vendor_name": [
+          5
+        ],
+        "product_name": [
+          5
+        ],
+        "quotation_amount": [],
+        "warranty_months": [
+          5
+        ],
+        "delivery_days": [
+          5
+        ],
+        "payment_terms": [
+          5
+        ],
+        "technical_specifications": [
+          5,
+          6
+        ]
+      },
+      "missing_fields": [
+        "quotation_amount"
+      ]
+    }
+  ]
+}

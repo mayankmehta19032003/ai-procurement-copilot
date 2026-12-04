@@ -1,0 +1,234 @@
+{
+  "requirement": {
+    "filename": "demo_requirement.pdf",
+    "total_pages": 1,
+    "requirements": {
+      "product_name": "Business Laptop",
+      "minimum_ram_gb": 16,
+      "minimum_storage_gb": 512,
+      "required_processor": "Intel Core i5, 12th generation or equivalent or better",
+      "maximum_budget": 65000.0,
+      "minimum_warranty_months": 24,
+      "maximum_delivery_days": 14,
+      "additional_requirements": [
+        "Wi-Fi 6 connectivity.",
+        "Windows 11 Pro operating system.",
+        "Minimum one-year manufacturer support."
+      ]
+    },
+    "field_sources": {
+      "product_name": [
+        1
+      ],
+      "minimum_ram_gb": [
+        1
+      ],
+      "minimum_storage_gb": [
+        1
+      ],
+      "required_processor": [
+        1
+      ],
+      "maximum_budget": [
+        1
+      ],
+      "minimum_warranty_months": [
+        1
+      ],
+      "maximum_delivery_days": [
+        1
+      ],
+      "additional_requirements": [
+        1
+      ]
+    },
+    "pages_processed": [
+      1
+    ],
+    "missing_fields": [],
+    "requires_review": false
+  },
+  "vendors": {
+    "filename": "demo_vendor_quotations.pdf",
+    "total_pages": 4,
+    "total_vendors": 4,
+    "pages_processed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "vendors": [
+      {
+        "vendor": {
+          "vendor_name": "Alpha Technologies",
+          "product_name": "Business Laptop",
+          "quotation_amount": 62000.0,
+          "warranty_months": 24,
+          "delivery_days": 10,
+          "payment_terms": "50% advance, 50% on delivery",
+          "technical_specifications": {
+            "RAM": "16 GB",
+            "Storage": "512 GB SSD",
+            "Processor": "Intel Core i5-1335U",
+            "Operating System": "Windows 11 Pro",
+            "Connectivity": "Wi-Fi 6"
+          },
+          "requires_review": false
+        },
+        "field_sources": {
+          "vendor_name": [
+            1
+          ],
+          "product_name": [
+            1
+          ],
+          "quotation_amount": [
+            1
+          ],
+          "warranty_months": [
+            1
+          ],
+          "delivery_days": [
+            1
+          ],
+          "payment_terms": [
+            1
+          ],
+          "technical_specifications": [
+            1
+          ]
+        },
+        "missing_fields": []
+      },
+      {
+        "vendor": {
+          "vendor_name": "Beta Systems",
+          "product_name": "Business Laptop",
+          "quotation_amount": 59000.0,
+          "warranty_months": 36,
+          "delivery_days": 7,
+          "payment_terms": "100% advance",
+          "technical_specifications": {
+            "RAM": "8 GB",
+            "Storage": "512 GB SSD",
+            "Processor": "Intel Core i5-1235U",
+            "Operating System": "Windows 11 Pro",
+            "Connectivity": "Wi-Fi 6"
+          },
+          "requires_review": false
+        },
+        "field_sources": {
+          "vendor_name": [
+            2
+          ],
+          "product_name": [
+            2
+          ],
+          "quotation_amount": [
+            2
+          ],
+          "warranty_months": [
+            2
+          ],
+          "delivery_days": [
+            2
+          ],
+          "payment_terms": [
+            2
+          ],
+          "technical_specifications": [
+            2
+          ]
+        },
+        "missing_fields": []
+      },
+      {
+        "vendor": {
+          "vendor_name": "Gamma Computers",
+          "product_name": "Business Laptop",
+          "quotation_amount": 64500.0,
+          "warranty_months": null,
+          "delivery_days": 12,
+          "payment_terms": "30 days credit",
+          "technical_specifications": {
+            "RAM": "16 GB",
+            "Storage": "1 TB SSD",
+            "Processor": "AMD Ryzen 5 7530U",
+            "Operating System": "Windows 11 Pro",
+            "Connectivity": "Wi-Fi 6"
+          },
+          "requires_review": true
+        },
+        "field_sources": {
+          "vendor_name": [
+            3
+          ],
+          "product_name": [
+            3
+          ],
+          "quotation_amount": [
+            3
+          ],
+          "warranty_months": [
+            3
+          ],
+          "delivery_days": [
+            3
+          ],
+          "payment_terms": [
+            3
+          ],
+          "technical_specifications": [
+            3
+          ]
+        },
+        "missing_fields": [
+          "warranty_months"
+        ]
+      },
+      {
+        "vendor": {
+          "vendor_name": "Delta Technologies",
+          "product_name": "Business Laptop",
+          "quotation_amount": 68000.0,
+          "warranty_months": 36,
+          "delivery_days": 20,
+          "payment_terms": "50% advance, 50% on delivery",
+          "technical_specifications": {
+            "RAM": "32 GB",
+            "Storage": "1 TB SSD",
+            "Processor": "Intel Core i7-1355U",
+            "Operating System": "Windows 11 Pro",
+            "Connectivity": "Wi-Fi 6"
+          },
+          "requires_review": false
+        },
+        "field_sources": {
+          "vendor_name": [
+            4
+          ],
+          "product_name": [
+            4
+          ],
+          "quotation_amount": [
+            4
+          ],
+          "warranty_months": [
+            4
+          ],
+          "delivery_days": [
+            4
+          ],
+          "payment_terms": [
+            4
+          ],
+          "technical_specifications": [
+            4
+          ]
+        },
+        "missing_fields": []
+      }
+    ]
+  }
+}
