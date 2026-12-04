@@ -1,0 +1,152 @@
+[
+  {
+    "vendor_name": "Layout One Technologies",
+    "product_name": "Business Laptop",
+    "quotation_amount": 61000,
+    "warranty_months": 24,
+    "delivery_days": 10,
+    "payment_terms": "50% advance, 50% on delivery",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-1335U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Two Systems",
+    "product_name": "Business Laptop",
+    "quotation_amount": 62500,
+    "warranty_months": 36,
+    "delivery_days": 14,
+    "payment_terms": "Net 30 days",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "1 TB SSD",
+      "Processor": "Intel Core i5-1340P",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Three Enterprises",
+    "product_name": "Business Laptop",
+    "quotation_amount": 58999.5,
+    "warranty_months": 24,
+    "delivery_days": 7,
+    "payment_terms": "100% advance",
+    "technical_specifications": {
+      "RAM": "8 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-1235U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Four Solutions",
+    "product_name": "Business Laptop",
+    "quotation_amount": 64000,
+    "warranty_months": 12,
+    "delivery_days": 21,
+    "payment_terms": "50% advance, balance before dispatch",
+    "technical_specifications": {
+      "RAM": "32 GB",
+      "Storage": "1 TB SSD",
+      "Processor": "AMD Ryzen 7 7730U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Five Technologies",
+    "product_name": "Business Laptop",
+    "quotation_amount": 60000,
+    "warranty_months": 24,
+    "delivery_days": 10,
+    "payment_terms": "Net 15 days",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-13420H",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Six Systems",
+    "product_name": "Business Laptop",
+    "quotation_amount": 61500,
+    "warranty_months": null,
+    "delivery_days": 8,
+    "payment_terms": "100% on delivery",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-1335U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Seven Computers",
+    "product_name": "Business Laptop",
+    "quotation_amount": 63000,
+    "warranty_months": 36,
+    "delivery_days": null,
+    "payment_terms": "50% advance, 50% after installation",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "1 TB SSD",
+      "Processor": "Intel Core i7-1355U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Eight Enterprises",
+    "product_name": "Business Laptop",
+    "quotation_amount": 60500,
+    "warranty_months": 24,
+    "delivery_days": 12,
+    "payment_terms": "Net 30 days",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-1340P",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Nine Technologies",
+    "product_name": "Business Laptop",
+    "quotation_amount": 62000,
+    "warranty_months": 24,
+    "delivery_days": 10,
+    "payment_terms": "50% advance, 50% on delivery",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-1335U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  },
+  {
+    "vendor_name": "Layout Ten Systems",
+    "product_name": "Business Laptop",
+    "quotation_amount": null,
+    "warranty_months": 24,
+    "delivery_days": 10,
+    "payment_terms": "Net 15 days",
+    "technical_specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Processor": "Intel Core i5-1335U",
+      "Operating System": "Windows 11 Pro",
+      "Connectivity": "Wi-Fi 6"
+    }
+  }
+]

@@ -190,3 +190,50 @@ def test_empty_document_is_rejected():
 def test_invalid_input_is_rejected():
     with pytest.raises(TypeError):
         extract_vendors("invalid input")
+
+
+def test_quotation_conflict_metadata_is_validated(
+    extraction_result, gemini_response, monkeypatch
+):
+    from app.services import vendor_extractor
+    import json
+
+    gemini_response["vendors"][0]["quotation_amount"] = None
+    gemini_response["vendors"][0]["field_issues"] = {
+        "quotation_amount": {
+            "reason": "Two conflicting final amounts were found.",
+            "source_pages": [1, 2, 99, "invalid", True]
+        }
+    }
+
+    monkeypatch.setattr(
+        vendor_extractor,
+        "generate_response",
+        lambda prompt: json.dumps(gemini_response)
+    )
+
+    result = extract_vendors(extraction_result)
+    alpha = result["vendors"][0]
+
+    assert alpha["vendor"]["quotation_amount"] is None
+    assert alpha["field_issues"]["quotation_amount"]["reason"] == (
+        "Two conflicting final amounts were found."
+    )
+    assert alpha["field_issues"]["quotation_amount"]["source_pages"] == [1, 2]
+
+
+def test_missing_conflict_metadata_defaults_to_empty(
+    extraction_result, gemini_response, monkeypatch
+):
+    from app.services import vendor_extractor
+    import json
+
+    monkeypatch.setattr(
+        vendor_extractor,
+        "generate_response",
+        lambda prompt: json.dumps(gemini_response)
+    )
+
+    result = extract_vendors(extraction_result)
+
+    assert result["vendors"][0]["field_issues"] == {}

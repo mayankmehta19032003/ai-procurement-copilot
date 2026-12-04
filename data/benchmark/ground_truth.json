@@ -1,0 +1,78 @@
+﻿{
+  "requirement": {
+    "product_name": "Business Laptop",
+    "minimum_ram_gb": 16,
+    "minimum_storage_gb": 512,
+    "required_processor": "Intel Core i5, 12th generation or equivalent or better",
+    "maximum_budget": 65000.0,
+    "minimum_warranty_months": 24,
+    "maximum_delivery_days": 14,
+    "additional_requirements": [
+      "Wi-Fi 6 connectivity.",
+      "Windows 11 Pro operating system.",
+      "Minimum one-year manufacturer support."
+    ]
+  },
+  "vendors": [
+    {
+      "vendor_name": "Alpha Technologies",
+      "product_name": "Business Laptop",
+      "quotation_amount": 62000.0,
+      "warranty_months": 24,
+      "delivery_days": 10,
+      "payment_terms": "50% advance, 50% on delivery",
+      "technical_specifications": {
+        "RAM": "16 GB",
+        "Storage": "512 GB SSD",
+        "Processor": "Intel Core i5-1335U",
+        "Operating System": "Windows 11 Pro",
+        "Connectivity": "Wi-Fi 6"
+      }
+    },
+    {
+      "vendor_name": "Beta Systems",
+      "product_name": "Business Laptop",
+      "quotation_amount": 59000.0,
+      "warranty_months": 36,
+      "delivery_days": 7,
+      "payment_terms": "100% advance",
+      "technical_specifications": {
+        "RAM": "8 GB",
+        "Storage": "512 GB SSD",
+        "Processor": "Intel Core i5-1235U",
+        "Operating System": "Windows 11 Pro",
+        "Connectivity": "Wi-Fi 6"
+      }
+    },
+    {
+      "vendor_name": "Gamma Computers",
+      "product_name": "Business Laptop",
+      "quotation_amount": 64500.0,
+      "warranty_months": null,
+      "delivery_days": 12,
+      "payment_terms": "30 days credit",
+      "technical_specifications": {
+        "RAM": "16 GB",
+        "Storage": "1 TB SSD",
+        "Processor": "AMD Ryzen 5 7530U",
+        "Operating System": "Windows 11 Pro",
+        "Connectivity": "Wi-Fi 6"
+      }
+    },
+    {
+      "vendor_name": "Delta Technologies",
+      "product_name": "Business Laptop",
+      "quotation_amount": 68000.0,
+      "warranty_months": 36,
+      "delivery_days": 20,
+      "payment_terms": "50% advance, 50% on delivery",
+      "technical_specifications": {
+        "RAM": "32 GB",
+        "Storage": "1 TB SSD",
+        "Processor": "Intel Core i7-1355U",
+        "Operating System": "Windows 11 Pro",
+        "Connectivity": "Wi-Fi 6"
+      }
+    }
+  ]
+}
